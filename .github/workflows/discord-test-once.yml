@@ -1,0 +1,56 @@
+name: One-time Discord test
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  send-one-test-message:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Send exactly one test message to the China channel
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_CHANNEL_ID: ${{ secrets.DISCORD_CHANNEL_CHINA }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import sys
+          import urllib.error
+          import urllib.request
+
+          token = os.environ.get("DISCORD_BOT_TOKEN", "")
+          channel_id = os.environ.get("DISCORD_CHANNEL_ID", "")
+          if not token or not channel_id:
+              print("Required Discord secrets are missing.")
+              sys.exit(1)
+
+          payload = {
+              "content": "【動作確認】GitHub Actions経由のDiscord投稿テストです。ニュース投稿ではありません。",
+              "allowed_mentions": {"parse": []},
+          }
+          request = urllib.request.Request(
+              f"https://discord.com/api/v10/channels/{channel_id}/messages",
+              data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+              headers={
+                  "Authorization": f"Bot {token}",
+                  "Content-Type": "application/json",
+              },
+              method="POST",
+          )
+          try:
+              with urllib.request.urlopen(request, timeout=20) as response:
+                  if not 200 <= response.status < 300:
+                      print(f"Discord API returned HTTP {response.status}.")
+                      sys.exit(1)
+                  print(f"Discord accepted the single test message (HTTP {response.status}).")
+          except urllib.error.HTTPError as error:
+              print(f"Discord API rejected the test (HTTP {error.code}).")
+              sys.exit(1)
+          except urllib.error.URLError:
+              print("Could not reach the Discord API.")
+              sys.exit(1)
+          PY

@@ -1,0 +1,150 @@
+{
+  "countries": {
+    "china": "中国",
+    "russia": "ロシア",
+    "north-korea": "北朝鮮",
+    "usa": "アメリカ"
+  },
+  "sources": [
+    {
+      "id": "xinhua-china",
+      "country": "china",
+      "channel_env": "DISCORD_CHANNEL_CHINA",
+      "name": "Xinhua China",
+      "source_type": "中国国営通信社",
+      "format": "rss",
+      "url": "https://www.xinhuanet.com/english/rss/chinarss.xml",
+      "enabled": true
+    },
+    {
+      "id": "xinhua-business",
+      "country": "china",
+      "channel_env": "DISCORD_CHANNEL_CHINA",
+      "name": "Xinhua Business",
+      "source_type": "中国国営通信社",
+      "format": "rss",
+      "url": "https://www.xinhuanet.com/english/rss/businessrss.xml",
+      "enabled": true
+    },
+    {
+      "id": "scmp-china",
+      "country": "china",
+      "channel_env": "DISCORD_CHANNEL_CHINA",
+      "name": "South China Morning Post",
+      "source_type": "香港拠点の英字メディア",
+      "format": "rss",
+      "url": "https://www.scmp.com/rss/4/feed",
+      "enabled": true
+    },
+    {
+      "id": "russia-government-news",
+      "country": "russia",
+      "channel_env": "DISCORD_CHANNEL_RUSSIA",
+      "name": "Government of Russia",
+      "source_type": "ロシア政府公式",
+      "format": "rss",
+      "url": "http://government.ru/en/news/rss/",
+      "enabled": true
+    },
+    {
+      "id": "russia-kremlin-news",
+      "country": "russia",
+      "channel_env": "DISCORD_CHANNEL_RUSSIA",
+      "name": "President of Russia / Kremlin",
+      "source_type": "ロシア大統領府公式",
+      "format": "rss",
+      "url": "http://en.kremlin.ru/events/president/news/feed",
+      "enabled": true
+    },
+    {
+      "id": "tass-latest",
+      "country": "russia",
+      "channel_env": "DISCORD_CHANNEL_RUSSIA",
+      "name": "TASS",
+      "source_type": "ロシア国営通信社",
+      "format": "rss",
+      "url": "https://tass.com/rss/v2.xml",
+      "enabled": true
+    },
+    {
+      "id": "moscow-times-latest",
+      "country": "russia",
+      "channel_env": "DISCORD_CHANNEL_RUSSIA",
+      "name": "The Moscow Times",
+      "source_type": "独立系ロシア報道",
+      "format": "rss",
+      "url": "https://www.themoscowtimes.com/rss/news",
+      "enabled": true
+    },
+    {
+      "id": "moscow-times-business",
+      "country": "russia",
+      "channel_env": "DISCORD_CHANNEL_RUSSIA",
+      "name": "The Moscow Times Business",
+      "source_type": "独立系ロシア報道",
+      "format": "rss",
+      "url": "https://www.themoscowtimes.com/rss/business",
+      "enabled": true
+    },
+    {
+      "id": "kcna-watch-latest",
+      "country": "north-korea",
+      "channel_env": "DISCORD_CHANNEL_NORTH_KOREA",
+      "name": "KCNA Watch",
+      "source_type": "北朝鮮公式メディアのミラー／集約サイト",
+      "format": "html",
+      "url": "https://kcnawatch.org/",
+      "enabled": true
+    },
+    {
+      "id": "nk-news-latest",
+      "country": "north-korea",
+      "channel_env": "DISCORD_CHANNEL_NORTH_KOREA",
+      "name": "NK News",
+      "source_type": "北朝鮮専門の独立系報道",
+      "format": "rss",
+      "url": "https://www.nknews.org/feed/",
+      "enabled": true
+    },
+    {
+      "id": "state-department-press",
+      "country": "usa",
+      "channel_env": "DISCORD_CHANNEL_USA",
+      "name": "U.S. Department of State",
+      "source_type": "米国政府・国務省公式",
+      "format": "rss",
+      "url": "https://www.state.gov/rss-feed/press-releases/feed/",
+      "enabled": true
+    },
+    {
+      "id": "federal-reserve-press",
+      "country": "usa",
+      "channel_env": "DISCORD_CHANNEL_USA",
+      "name": "Federal Reserve",
+      "source_type": "米国中央銀行公式",
+      "format": "rss",
+      "url": "https://www.federalreserve.gov/feeds/press_all.xml",
+      "enabled": true
+    },
+    {
+      "id": "npr-national",
+      "country": "usa",
+      "channel_env": "DISCORD_CHANNEL_USA",
+      "name": "NPR National",
+      "source_type": "米国公共メディア",
+      "format": "rss",
+      "url": "https://feeds.npr.org/1003/rss.xml",
+      "enabled": true
+    },
+    {
+      "id": "npr-business",
+      "country": "usa",
+      "channel_env": "DISCORD_CHANNEL_USA",
+      "name": "NPR Business",
+      "source_type": "米国公共メディア",
+      "format": "rss",
+      "url": "https://feeds.npr.org/1006/rss.xml",
+      "enabled": true
+    }
+  ]
+}
